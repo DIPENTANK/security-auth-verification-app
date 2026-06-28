@@ -1,0 +1,46 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <mat-card class="shadow">
+        <mat-card-header class="d-flex justify-content-between align-items-center bg-primary text-white p-3 rounded-top">
+          <mat-card-title class="mb-0 fs-3 d-flex align-items-center gap-2">
+            <mat-icon>dashboard</mat-icon> Dashboard
+          </mat-card-title>
+          <button mat-icon-button (click)="logout()" color="accent" title="Logout">
+            <mat-icon>logout</mat-icon>
+          </button>
+        </mat-card-header>
+        
+        <mat-card-content class="p-4">
+          <div class="alert alert-success" role="alert">
+            <h4 class="alert-heading">Successfully Authenticated!</h4>
+            <p>Welcome to your secure dashboard area, <strong>{{ user?.name || user?.email || 'User' }}</strong>.</p>
+            <hr>
+            <p class="mb-0">This route is protected by an Angular AuthGuard using Local Storage.</p>
+          </div>
+          
+          <div class="row mt-4">
+            <div class="col-sm-6 mb-3 mb-sm-0">
+              <mat-card class="h-100 bg-light">
+                <mat-card-content class="text-center p-3">
+                  <mat-icon class="text-primary fs-1 mb-2" style="width: auto; height: auto;">account_circle</mat-icon>
+                  <h5>Profile</h5>
+                  <p class="text-muted small">Manage your account details</p>
+                </mat-card-content>
+              </mat-card>
+            </div>
+            <div class="col-sm-6">
+              <mat-card class="h-100 bg-light">
+                <mat-card-content class="text-center p-3">
+                  <mat-icon class="text-primary fs-1 mb-2" style="width: auto; height: auto;">settings</mat-icon>
+                  <h5>Settings</h5>
+                  <p class="text-muted small">Configure your preferences</p>
+                </mat-card-content>
+              </mat-card>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

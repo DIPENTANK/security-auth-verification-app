@@ -1,0 +1,17 @@
+.hero-container {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+}
+
+.gradient-text {
+  background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-text {
+  font-weight: 800;
+  letter-spacing: -1px;
+}

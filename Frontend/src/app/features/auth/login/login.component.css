@@ -1,0 +1,14 @@
+.auth-container {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+}
+
+.glass-panel {
+  padding: 2rem;
+}
+
+.auth-title {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}

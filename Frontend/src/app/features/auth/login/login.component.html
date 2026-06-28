@@ -1,0 +1,48 @@
+<div class="container auth-container">
+  <div class="row justify-content-center w-100">
+    <div class="col-md-7 col-lg-5">
+      <mat-card class="glass-card glass-panel">
+        <mat-card-header class="justify-content-center mb-4">
+          <mat-card-title class="fs-1 auth-title" style="color: var(--primary-color)">Welcome Back</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div *ngIf="error" class="alert alert-danger rounded-3" role="alert">
+            {{ error }}
+          </div>
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="d-flex flex-column gap-3">
+            
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Email address</mat-label>
+              <input matInput type="email" formControlName="email" placeholder="name@example.com">
+              <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+                Email is required
+              </mat-error>
+              <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
+                Please enter a valid email address
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label>Password</mat-label>
+              <input matInput type="password" formControlName="password" placeholder="Enter your password">
+              <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+                Password is required
+              </mat-error>
+              <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">
+                Password must be at least 6 characters
+              </mat-error>
+            </mat-form-field>
+
+            <button mat-flat-button class="btn-primary-custom w-100 py-3 mt-3 rounded-pill fw-bold fs-5" type="submit" [disabled]="loginForm.invalid">
+              Sign In
+            </button>
+            
+          </form>
+        </mat-card-content>
+        <mat-card-actions class="justify-content-center mt-3">
+          <p class="mb-0 text-muted fs-6">Don't have an account? <a routerLink="/register" class="fw-bold text-decoration-none" style="color: var(--primary-color)">Register here</a></p>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>
